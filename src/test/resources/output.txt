@@ -1,0 +1,10 @@
+User ID: 1
+User ID: 2
+Question ID: 1
+Question ID: 2
+Contest ID: 1
+Contest ID: 2
+Contest ID: 1
+Contest ID: 2
+User ID: 1 Score: 1500
+User ID: 2 Score: 1500
