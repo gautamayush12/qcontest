@@ -34,11 +34,37 @@ public class App {
     }
 
     // ✅ ENTRY POINT (THIS FIXES "NOT RUNNABLE" ISSUE)
+//    public static void main(String[] args) {
+//
+//        App app = new App();
+//
+//        // Case 1: Read input from file
+//        if (args.length == 1) {
+//            try {
+//                List<String> lines = Files.readAllLines(Paths.get(args[0]));
+//                app.run(lines);
+//            } catch (IOException e) {
+//                System.out.println("ERROR: Unable to read input file");
+//            }
+//            return;
+//        }
+//
+//        // Case 2: Manual input (for quick testing)
+//        List<String> input = new ArrayList<>();
+//        input.add("CREATE_USER,Ayush");
+//        input.add("CREATE_QUESTION,Two Sum,LOW");
+//        input.add("CREATE_CONTEST,Weekly Contest,LOW,1,1");
+//        input.add("LIST_CONTESTS,LOW");
+//        input.add("LEADERBOARD,DESC");
+//
+//        app.run(input);
+//    }
+
     public static void main(String[] args) {
 
         App app = new App();
 
-        // Case 1: Read input from file
+        // ---------- FILE INPUT MODE ----------
         if (args.length == 1) {
             try {
                 List<String> lines = Files.readAllLines(Paths.get(args[0]));
@@ -49,16 +75,25 @@ public class App {
             return;
         }
 
-        // Case 2: Manual input (for quick testing)
+        // ---------- INTERACTIVE CLI MODE ----------
+        Scanner scanner = new Scanner(System.in);
         List<String> input = new ArrayList<>();
-        input.add("CREATE_USER,Ayush");
-        input.add("CREATE_QUESTION,Two Sum,LOW");
-        input.add("CREATE_CONTEST,Weekly Contest,LOW,1,1");
-        input.add("LIST_CONTESTS,LOW");
-        input.add("LEADERBOARD,DESC");
+
+        System.out.println("QContest started. Type commands or EXIT to quit.");
+
+        while (true) {
+            String line = scanner.nextLine();
+
+            if (line.equalsIgnoreCase("EXIT")) {
+                break;
+            }
+
+            input.add(line);
+        }
 
         app.run(input);
     }
+
 
     public void run(List<String> input) {
         for (String line : input) {

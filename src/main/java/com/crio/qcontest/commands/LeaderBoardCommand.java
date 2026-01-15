@@ -17,7 +17,11 @@ public class LeaderBoardCommand implements ICommand {
         List<User> users = userService.showLeaderBoard(order);
 
         for (User u : users) {
-            System.out.println("User ID: " + u.getId() + " Score: " + u.getScore());
+            System.out.println(
+                    "User: " + u.getName() +
+                            " | ID: " + u.getId() +
+                            " | Score: " + u.getScore()
+            );
         }
     }
 }

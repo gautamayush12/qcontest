@@ -17,7 +17,10 @@ public class ListContestsCommand implements ICommand {
         List<Contest> contests = contestService.listContests(level);
 
         for (Contest c : contests) {
-            System.out.println("Contest ID: " + c.getId());
+            System.out.println(
+                    "Contest: " + c.getName() +
+                            " | ID: " + c.getId()
+            );
         }
     }
 }

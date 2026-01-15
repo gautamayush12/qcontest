@@ -22,6 +22,10 @@ public class Contest {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public DifficultyLevel getLevel() {
         return level;
     }

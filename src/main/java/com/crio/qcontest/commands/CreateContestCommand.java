@@ -19,6 +19,9 @@ public class CreateContestCommand implements ICommand {
         Integer numQuestions = Integer.parseInt(tokens.get(4));
 
         Contest contest = contestService.createContest(name, level, userId, numQuestions);
-        System.out.println("Contest ID: " + contest.getId());
+        System.out.println(
+                "Contest Created: " + contest.getName() +
+                        " (ID: " + contest.getId() + ")"
+        );
     }
 }

@@ -14,6 +14,6 @@ public class CreateUserCommand implements ICommand {
 
     public void invoke(List<String> tokens) {
         User user = userService.createUser(tokens.get(1));
-        System.out.println("User ID: " + user.getId());
+        System.out.println("User Created: " + user.getName() + " (ID: " + user.getId() + ")");
     }
 }
